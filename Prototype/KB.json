@@ -1,0 +1,241 @@
+{
+  "diseases": [
+    {
+      "disease_id": "A5",
+      "disease_name": "Ornithine Transcarbamylase (OTC) Deficiency",
+      "short_name": "OTC",
+      "typical_phenotypes_raw": [
+        "vomiting",
+        "lethargy",
+        "encephalopathy",
+        "confusion",
+        "coma",
+        "altered mental status",
+        "poor feeding",
+        "seizures"
+      ],
+      "discriminative_phenotypes_raw": [
+        "hyperammonemic encephalopathy",
+        "acute episodic presentation",
+        "postpartum or catabolic decompensation"
+      ],
+      "recommended_lab_tests": [
+        {
+          "test_name": "plasma ammonia",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "urine orotic acid",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "plasma citrulline",
+          "expected_pattern": "low",
+          "role": "supporting"
+        },
+        {
+          "test_name": "plasma glutamine",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "ALT",
+          "expected_pattern": "high",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "disease_id": "A3",
+      "disease_name": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
+      "short_name": "PCD",
+      "typical_phenotypes_raw": [
+        "hypoketotic hypoglycemia",
+        "cardiomyopathy",
+        "muscle weakness",
+        "hepatomegaly",
+        "altered consciousness",
+        "lethargy",
+        "vomiting"
+      ],
+      "discriminative_phenotypes_raw": [
+        "very low free carnitine",
+        "hypoketotic hypoglycemia",
+        "reversible cardiomyopathy with carnitine"
+      ],
+      "recommended_lab_tests": [
+        {
+          "test_name": "free carnitine",
+          "expected_pattern": "low",
+          "role": "primary"
+        },
+        {
+          "test_name": "glucose",
+          "expected_pattern": "low",
+          "role": "primary"
+        },
+        {
+          "test_name": "ketones",
+          "expected_pattern": "low",
+          "role": "primary"
+        },
+        {
+          "test_name": "plasma ammonia",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "AST",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "ALT",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "creatine kinase",
+          "expected_pattern": "high",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "disease_id": "A1",
+      "disease_name": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
+      "short_name": "GSDIII",
+      "typical_phenotypes_raw": [
+        "hepatomegaly",
+        "growth delay",
+        "doll-like facies",
+        "muscle weakness",
+        "exercise intolerance",
+        "cardiomyopathy",
+        "fatigue"
+      ],
+      "discriminative_phenotypes_raw": [
+        "ketotic hypoglycemia",
+        "doll-like facies",
+        "hypertriglyceridemia",
+        "urinary tetrasaccharide excretion"
+      ],
+      "recommended_lab_tests": [
+        {
+          "test_name": "fasting glucose",
+          "expected_pattern": "low",
+          "role": "primary"
+        },
+        {
+          "test_name": "urine ketones",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "triglycerides",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "urinary tetrasaccharide",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "creatine kinase",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "AST",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "ALT",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "uric acid",
+          "expected_pattern": "high",
+          "role": "supporting"
+        }
+      ]
+    },
+    {
+      "disease_id": "A2",
+      "disease_name": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
+      "short_name": "LPI",
+      "typical_phenotypes_raw": [
+        "protein aversion",
+        "failure to thrive",
+        "hepatosplenomegaly",
+        "short stature",
+        "vomiting",
+        "diarrhea",
+        "drowsiness after protein intake",
+        "osteoporosis"
+      ],
+      "discriminative_phenotypes_raw": [
+        "postprandial hyperammonemia",
+        "dibasic aminoaciduria",
+        "urinary lysine arginine ornithine elevation"
+      ],
+      "recommended_lab_tests": [
+        {
+          "test_name": "plasma ammonia",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "urine lysine",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "urine arginine",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "urine ornithine",
+          "expected_pattern": "high",
+          "role": "primary"
+        },
+        {
+          "test_name": "urine orotic acid",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "plasma glutamine",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "plasma lysine",
+          "expected_pattern": "low",
+          "role": "supporting"
+        },
+        {
+          "test_name": "plasma arginine",
+          "expected_pattern": "low",
+          "role": "supporting"
+        },
+        {
+          "test_name": "ferritin",
+          "expected_pattern": "high",
+          "role": "supporting"
+        },
+        {
+          "test_name": "LDH",
+          "expected_pattern": "high",
+          "role": "supporting"
+        }
+      ]
+    }
+  ]
+}

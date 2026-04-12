@@ -1,0 +1,569 @@
+{
+  "cases": [
+    {
+      "case_id": "OTC_case_1",
+      "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
+      "phenotypes_raw": [
+        "altered mental status",
+        "postoperative delirium",
+        "protein-calorie malnutrition"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "urine orotic acid": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "OTC_case_2",
+      "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
+      "phenotypes_raw": [
+        "vomiting",
+        "disturbance of consciousness",
+        "deep coma"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "310\u2192684 \u00b5g/dL",
+          "pattern": "high"
+        },
+        "urine orotic acid": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "plasma citrulline": {
+          "value": "low",
+          "pattern": "low"
+        }
+      }
+    },
+    {
+      "case_id": "OTC_case_3",
+      "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
+      "phenotypes_raw": [
+        "altered mental status",
+        "recurrent encephalopathy",
+        "unresponsive episode"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "305 \u00b5mol/L",
+          "pattern": "high"
+        },
+        "urine orotic acid": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "OTC_case_4",
+      "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
+      "phenotypes_raw": [
+        "neonatal dyspnea",
+        "convulsions",
+        "decreased muscle tone"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "plasma citrulline": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "urine orotic acid": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "OTC_case_5",
+      "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
+      "phenotypes_raw": [
+        "acute encephalopathy",
+        "vomiting",
+        "cerebral edema"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "plasma glutamine": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "urine orotic acid": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "PCD_case_1",
+      "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
+      "phenotypes_raw": [
+        "cardiomyopathy",
+        "heart failure"
+      ],
+      "labs_observed": {
+        "free carnitine": {
+          "value": "1.4 \u00b5mol/L",
+          "pattern": "low"
+        }
+      }
+    },
+    {
+      "case_id": "PCD_case_2",
+      "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
+      "phenotypes_raw": [
+        "altered consciousness",
+        "dystonia",
+        "myocardial hypertrophy"
+      ],
+      "labs_observed": {
+        "free carnitine": {
+          "value": "markedly low",
+          "pattern": "low"
+        },
+        "glucose": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "ketones": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "plasma ammonia": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "PCD_case_3",
+      "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
+      "phenotypes_raw": [
+        "hypotonia",
+        "cardiac arrest",
+        "hepatomegaly"
+      ],
+      "labs_observed": {
+        "glucose": {
+          "value": "profoundly low",
+          "pattern": "low"
+        },
+        "ketones": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "plasma ammonia": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "AST": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "PCD_case_4",
+      "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
+      "phenotypes_raw": [
+        "dilated cardiomyopathy",
+        "hepatomegaly",
+        "sinus bradycardia"
+      ],
+      "labs_observed": {
+        "free carnitine": {
+          "value": "1.38 \u00b5mol/L",
+          "pattern": "low"
+        }
+      }
+    },
+    {
+      "case_id": "PCD_case_5",
+      "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
+      "phenotypes_raw": [
+        "acute liver failure",
+        "hepatomegaly",
+        "encephalopathy"
+      ],
+      "labs_observed": {
+        "free carnitine": {
+          "value": "decreased",
+          "pattern": "low"
+        },
+        "glucose": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "ketones": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "plasma ammonia": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "GSDIII_case_1",
+      "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
+      "phenotypes_raw": [
+        "hepatomegaly",
+        "weakness",
+        "irritability"
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "2.3 mmol/L",
+          "pattern": "low"
+        },
+        "creatine kinase": {
+          "value": "4000 U/L",
+          "pattern": "high"
+        },
+        "AST": {
+          "value": "202 U/L",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "199 U/L",
+          "pattern": "high"
+        },
+        "urine ketones": {
+          "value": "positive",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "GSDIII_case_2",
+      "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
+      "phenotypes_raw": [
+        "weakness",
+        "hepatomegaly",
+        "left ventricular hypertrophy"
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "5.0 mmol/L",
+          "pattern": "normal"
+        },
+        "creatine kinase": {
+          "value": "1126 U/L",
+          "pattern": "high"
+        },
+        "AST": {
+          "value": "81 U/L",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "103 U/L",
+          "pattern": "high"
+        },
+        "triglycerides": {
+          "value": "4.43 mmol/L",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "GSDIII_case_3",
+      "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
+      "phenotypes_raw": [
+        "weakness",
+        "hepatomegaly",
+        "left ventricular hypertrophy"
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "4.5 mmol/L",
+          "pattern": "normal"
+        },
+        "creatine kinase": {
+          "value": "1190 U/L",
+          "pattern": "high"
+        },
+        "AST": {
+          "value": "75 U/L",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "78 U/L",
+          "pattern": "high"
+        },
+        "triglycerides": {
+          "value": "3.09 mmol/L",
+          "pattern": "high"
+        },
+        "urine ketones": {
+          "value": "positive",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "GSDIII_case_4",
+      "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
+      "phenotypes_raw": [
+        "doll-like facies",
+        "hepatomegaly",
+        "growth delay",
+        "convulsions",
+        "muscle weakness"
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "AST": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "triglycerides": {
+          "value": "5.07 g/L",
+          "pattern": "high"
+        },
+        "urine ketones": {
+          "value": "3.9 mmol/L",
+          "pattern": "high"
+        },
+        "urinary tetrasaccharide": {
+          "value": "positive",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "GSDIII_case_5",
+      "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
+      "phenotypes_raw": [
+        "ketotic hypoglycemia",
+        "hepatomegaly",
+        "cardiomyopathy",
+        "exercise intolerance",
+        "failure to thrive"
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "urine ketones": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "creatine kinase": {
+          "value": "1628 U/L",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "AST": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "LPI_case_1",
+      "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
+      "phenotypes_raw": [
+        "developmental delay",
+        "short stature",
+        "failure to thrive",
+        "high-protein food aversion",
+        "multiple fractures"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "295 \u00b5mol/L",
+          "pattern": "high"
+        },
+        "plasma glutamine": {
+          "value": "elevated",
+          "pattern": "high"
+        },
+        "ferritin": {
+          "value": "1452.6 \u00b5g/L",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "LPI_case_2",
+      "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
+      "phenotypes_raw": [
+        "hepatosplenomegaly",
+        "aversion to high-protein diet",
+        "drowsiness after high-protein intake",
+        "osteoporosis"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "slight hyperammonemia",
+          "pattern": "high"
+        },
+        "urine orotic acid": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "plasma glutamine": {
+          "value": "4811.16 \u00b5mol/L",
+          "pattern": "high"
+        },
+        "urine lysine": {
+          "value": "838.93 mmol/mol creatinine",
+          "pattern": "high"
+        },
+        "urine arginine": {
+          "value": "104.3 mmol/mol creatinine",
+          "pattern": "high"
+        },
+        "urine ornithine": {
+          "value": "109.93 mmol/mol creatinine",
+          "pattern": "high"
+        },
+        "LDH": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "LPI_case_3",
+      "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
+      "phenotypes_raw": [
+        "recurrent diarrhea",
+        "severe failure to thrive",
+        "hypotonia",
+        "coma after high-protein diet"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "hyperammonemic coma",
+          "pattern": "high"
+        },
+        "plasma glutamine": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "plasma lysine": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "plasma arginine": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "urine lysine": {
+          "value": "markedly high",
+          "pattern": "high"
+        },
+        "urine ornithine": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "LPI_case_4",
+      "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
+      "phenotypes_raw": [
+        "fanconi syndrome",
+        "renal tubular acidosis",
+        "rickets",
+        "failure to thrive",
+        "hepatosplenomegaly"
+      ],
+      "labs_observed": {
+        "urine lysine": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "urine arginine": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "LPI_case_5",
+      "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
+      "phenotypes_raw": [
+        "short stature",
+        "somnolence",
+        "hepatosplenomegaly"
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "ferritin": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "LDH": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "plasma lysine": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "plasma arginine": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "plasma ornithine": {
+          "value": "low",
+          "pattern": "low"
+        },
+        "urine lysine": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "urine arginine": {
+          "value": "high",
+          "pattern": "high"
+        },
+        "urine ornithine": {
+          "value": "high",
+          "pattern": "high"
+        }
+      }
+    }
+  ]
+}
