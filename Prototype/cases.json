@@ -138,7 +138,7 @@
           "value": "markedly low",
           "pattern": "low"
         },
-        "glucose": {
+        "fasting glucose": {
           "value": "low",
           "pattern": "low"
         },
@@ -161,7 +161,7 @@
         "hepatomegaly"
       ],
       "labs_observed": {
-        "glucose": {
+        "fasting glucose": {
           "value": "profoundly low",
           "pattern": "low"
         },
@@ -180,6 +180,10 @@
         "ALT": {
           "value": "high",
           "pattern": "high"
+        },
+        "free carnitine": {
+          "value": "markedly low",
+          "pattern": "low"
         }
       }
     },
@@ -211,7 +215,7 @@
           "value": "decreased",
           "pattern": "low"
         },
-        "glucose": {
+        "fasting glucose": {
           "value": "low",
           "pattern": "low"
         },
