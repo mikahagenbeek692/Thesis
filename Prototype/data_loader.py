@@ -1,5 +1,5 @@
 from dataclasses import dataclass
-from typing import Dict, List
+from typing import Dict, List, Optional
 import json
 import re
 
@@ -9,6 +9,12 @@ def normalize_text(text: str) -> str:
     text = re.sub(r"[^a-z0-9\s\-\+\/]", " ", text)
     text = re.sub(r"\s+", " ", text)
     return text
+
+
+@dataclass
+class Phenotype:
+    label: str
+    hpo_id: Optional[str] = None
 
 
 @dataclass
@@ -23,8 +29,8 @@ class LabRule:
 class Disease:
     disease_id: str
     disease_name: str
-    typical_phenotypes_raw: List[str]
-    discriminative_phenotypes_raw: List[str]
+    typical_phenotypes: List[Phenotype]
+    discriminative_phenotypes: List[Phenotype]
     recommended_lab_tests: List[LabRule]
 
 
@@ -37,42 +43,63 @@ class ObservedLab:
 @dataclass
 class PatientCase:
     case_id: str
+    source_id: str
     ground_truth_disease: str
-    phenotypes_raw: List[str]
+    phenotypes: List[Phenotype]
     labs_observed: Dict[str, ObservedLab]
 
 
+def load_phenotypes(items):
+    """
+    Supports both new HPO-style format:
+      {"label": "vomiting", "hpo_id": "HP:0002013"}
+
+    and old string format:
+      "vomiting"
+    """
+    phenotypes = []
+
+    for item in items:
+        if isinstance(item, str):
+            phenotypes.append(Phenotype(label=item, hpo_id=None))
+        else:
+            phenotypes.append(
+                Phenotype(
+                    label=item["label"],
+                    hpo_id=item.get("hpo_id")
+                )
+            )
+
+    return phenotypes
+
+
 def load_kb(path):
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, "r") as f:
         data = json.load(f)
 
     diseases = []
     for d in data["diseases"]:
-        rules = []
-        for r in d["recommended_lab_tests"]:
-            rules.append(
-                LabRule(
-                    test_name=r["test_name"],
-                    expected_pattern=r["expected_pattern"],
-                    role=r.get("role", "supporting"),
-                    test_stage=r.get("test_stage", "disease_specific"),
-                )
-            )
+        rules = [LabRule(**r) for r in d["recommended_lab_tests"]]
 
         diseases.append(
             Disease(
-                d["disease_id"],
-                d["disease_name"],
-                d["typical_phenotypes_raw"],
-                d["discriminative_phenotypes_raw"],
-                rules,
+                disease_id=d["disease_id"],
+                disease_name=d["disease_name"],
+                typical_phenotypes=load_phenotypes(
+                    d.get("typical_phenotypes", d.get("typical_phenotypes_raw", []))
+                ),
+                discriminative_phenotypes=load_phenotypes(
+                    d.get("discriminative_phenotypes", d.get("discriminative_phenotypes_raw", []))
+                ),
+                recommended_lab_tests=rules
             )
         )
+
     return diseases
 
 
 def load_cases(path):
-    with open(path, "r", encoding="utf-8") as f:
+    with open(path, "r") as f:
         data = json.load(f)
 
     cases = []
@@ -81,12 +108,17 @@ def load_cases(path):
             k: ObservedLab(**v)
             for k, v in c["labs_observed"].items()
         }
+
         cases.append(
             PatientCase(
-                c["case_id"],
-                c["ground_truth_disease"],
-                c["phenotypes_raw"],
-                labs,
+                case_id=c["case_id"],
+                source_id=c.get("source_id", "unknown_source"),
+                ground_truth_disease=c["ground_truth_disease"],
+                phenotypes=load_phenotypes(
+                    c.get("phenotypes", c.get("phenotypes_raw", []))
+                ),
+                labs_observed=labs
             )
         )
+
     return cases

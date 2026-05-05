@@ -4,7 +4,8 @@ from experiment import (
     export_case_results,
     export_step_history,
     export_summary,
-    print_readable_report
+    print_readable_report,
+    run_full_source_split_pipeline
 )
 
 kb = load_kb("Prototype\\KB.json")
@@ -22,13 +23,9 @@ print("\nTotal diseases:", len(kb))
 print("Total cases:", len(cases))
 print()
 
-results = run_all_experiments(cases, kb)
+results = run_full_source_split_pipeline(cases, kb)
 
 print_readable_report(results)
-
-export_case_results(results, "case_results.csv")
-export_step_history(results, "step_history.csv")
-export_summary(results, "summary_results.csv")
 
 print("\nDone. Results exported to:")
 print("- case_results.csv")

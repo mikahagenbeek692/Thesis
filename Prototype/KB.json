@@ -6,15 +6,15 @@
       "disease_name": "Ornithine Transcarbamylase (OTC) Deficiency",
 
       "typical_phenotypes_raw": [
-        "vomiting",
-        "lethargy",
-        "confusion",
-        "poor feeding"
+        {"label": "vomiting", "hpo_id": "HP:0002013"},
+        {"label": "lethargy", "hpo_id": "HP:0001254"},
+        {"label": "confusion", "hpo_id": "HP:0001289"},
+        {"label": "poor feeding", "hpo_id": "HP:0011968"}
       ],
 
       "discriminative_phenotypes_raw": [
-        "hyperammonemia",
-        "encephalopathy"
+        {"label": "hyperammonemia", "hpo_id": ""},
+        {"label": "encephalopathy", "hpo_id": ""}
       ],
 
       "recommended_lab_tests": [
@@ -55,13 +55,13 @@
       "disease_name": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
 
       "typical_phenotypes_raw": [
-        "muscle weakness",
-        "fatigue",
-        "cardiomyopathy"
+         {"label": "muscle weakness", "hpo_id": "HP:0001324"},
+        {"label": "fatigue", "hpo_id": "HP:0012378"},
+        {"label": "cardiomyopathy", "hpo_id": "HP:0001638"}
       ],
 
       "discriminative_phenotypes_raw": [
-        "hypoketotic hypoglycemia"
+        {"label": "hypoketotic hypoglycemia", "hpo_id": "HP:0001985"}
       ],
 
       "recommended_lab_tests": [
@@ -95,13 +95,13 @@
       "disease_id": "GSDIII",
       "disease_name": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
       "typical_phenotypes_raw": [
-        "hepatomegaly",
-        "muscle weakness",
-        "growth delay"
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "muscle weakness", "hpo_id": "HP:0001324"},
+        {"label": "growth delay", "hpo_id": "HP:0001510"}
       ],
       "discriminative_phenotypes_raw": [
-        "fasting hypoglycemia",
-        "hyperlipidemia"
+        {"label": "fasting hypoglycemia", "hpo_id": ""},
+        {"label": "hyperlipidemia", "hpo_id": ""}
       ],
       "recommended_lab_tests": [
         {
@@ -155,14 +155,14 @@
       "disease_name": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
 
       "typical_phenotypes_raw": [
-        "vomiting",
-        "failure to thrive",
-        "hepatomegaly"
+        {"label": "vomiting", "hpo_id": "HP:0002013"},
+        {"label": "failure to thrive", "hpo_id": "HP:0001508"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"}
       ],
 
       "discriminative_phenotypes_raw": [
-        "protein intolerance",
-        "hyperammonemia"
+        {"label": "protein intolerance", "hpo_id": ""},
+        {"label": "hyperammonemia", "hpo_id": ""}
       ],
 
       "recommended_lab_tests": [

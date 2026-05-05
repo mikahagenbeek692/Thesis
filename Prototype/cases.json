@@ -2,11 +2,12 @@
   "cases": [
     {
       "case_id": "OTC_case_1",
+      "source_id": "OTC_source_1",
       "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
       "phenotypes_raw": [
-        "altered mental status",
-        "postoperative delirium",
-        "protein-calorie malnutrition"
+        {"label": "altered mental status", "hpo_id": "HP:0001268"},
+        {"label": "postoperative delirium", "hpo_id": ""},
+        {"label": "protein-calorie malnutrition", "hpo_id": "HP:0004395"}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -21,11 +22,12 @@
     },
     {
       "case_id": "OTC_case_2",
+      "source_id": "OTC_source_1",
       "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
       "phenotypes_raw": [
-        "vomiting",
-        "disturbance of consciousness",
-        "deep coma"
+        {"label": "vomiting", "hpo_id": "HP:0002013"},
+        {"label": "disturbance of consciousness", "hpo_id": "HP:0004372"},
+        {"label": "deep coma", "hpo_id": "HP:0001259"}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -44,11 +46,12 @@
     },
     {
       "case_id": "OTC_case_3",
+      "source_id": "OTC_source_1",
       "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
       "phenotypes_raw": [
-        "altered mental status",
-        "recurrent encephalopathy",
-        "unresponsive episode"
+        {"label": "altered mental status", "hpo_id": "HP:0001268"},
+        {"label": "recurrent encephalopathy", "hpo_id": "HP:0001298"},
+        {"label": "unresponsive episode", "hpo_id": ""}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -63,11 +66,12 @@
     },
     {
       "case_id": "OTC_case_4",
+      "source_id": "OTC_source_2",
       "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
       "phenotypes_raw": [
-        "neonatal dyspnea",
-        "convulsions",
-        "decreased muscle tone"
+        {"label": "neonatal dyspnea", "hpo_id": "HP:0002647"},
+        {"label": "convulsions", "hpo_id": "HP:0001250"},
+        {"label": "decreased muscle tone", "hpo_id": "HP:0001252"}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -86,11 +90,12 @@
     },
     {
       "case_id": "OTC_case_5",
+      "source_id": "OTC_source_2",
       "ground_truth_disease": "Ornithine Transcarbamylase (OTC) Deficiency",
       "phenotypes_raw": [
-        "acute encephalopathy",
-        "vomiting",
-        "cerebral edema"
+        {"label": "acute encephalopathy", "hpo_id": "HP:0001298"},
+        {"label": "vomiting", "hpo_id": "HP:0002013"},
+        {"label": "cerebral edema", "hpo_id": "HP:0002185"}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -113,10 +118,11 @@
     },
     {
       "case_id": "PCD_case_1",
+      "source_id": "PCD_source_1",
       "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
       "phenotypes_raw": [
-        "cardiomyopathy",
-        "heart failure"
+        {"label": "cardiomyopathy", "hpo_id": "HP:0001638"},
+        {"label": "heart failure", "hpo_id": "HP:0001635"}
       ],
       "labs_observed": {
         "free carnitine": {
@@ -127,11 +133,12 @@
     },
     {
       "case_id": "PCD_case_2",
+      "source_id": "PCD_source_1",
       "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
       "phenotypes_raw": [
-        "altered consciousness",
-        "dystonia",
-        "myocardial hypertrophy"
+        {"label": "altered consciousness", "hpo_id": "HP:0004372"},
+        {"label": "dystonia", "hpo_id": "HP:0001332"},
+        {"label": "myocardial hypertrophy", "hpo_id": "HP:0001712"}
       ],
       "labs_observed": {
         "free carnitine": {
@@ -154,11 +161,12 @@
     },
     {
       "case_id": "PCD_case_3",
+      "source_id": "PCD_source_2",
       "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
       "phenotypes_raw": [
-        "hypotonia",
-        "cardiac arrest",
-        "hepatomegaly"
+        {"label": "hypotonia", "hpo_id": "HP:0001252"},
+        {"label": "cardiac arrest", "hpo_id": "HP:0001695"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"}
       ],
       "labs_observed": {
         "fasting glucose": {
@@ -189,11 +197,12 @@
     },
     {
       "case_id": "PCD_case_4",
+      "source_id": "PCD_source_2",
       "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
       "phenotypes_raw": [
-        "dilated cardiomyopathy",
-        "hepatomegaly",
-        "sinus bradycardia"
+        {"label": "dilated cardiomyopathy", "hpo_id": "HP:0001638"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "sinus bradycardia", "hpo_id": "HP:0001688"}
       ],
       "labs_observed": {
         "free carnitine": {
@@ -204,11 +213,12 @@
     },
     {
       "case_id": "PCD_case_5",
+      "source_id": "PCD_source_2",
       "ground_truth_disease": "Primary Carnitine Deficiency (SLC22A5/OCTN2)",
       "phenotypes_raw": [
-        "acute liver failure",
-        "hepatomegaly",
-        "encephalopathy"
+        {"label": "acute liver failure", "hpo_id": "HP:0006554"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "encephalopathy", "hpo_id": "HP:0001298"}
       ],
       "labs_observed": {
         "free carnitine": {
@@ -235,11 +245,12 @@
     },
     {
       "case_id": "GSDIII_case_1",
+      "source_id": "GSD_source_1",
       "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
       "phenotypes_raw": [
-        "hepatomegaly",
-        "weakness",
-        "irritability"
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "weakness", "hpo_id": "HP:0001324"},
+        {"label": "irritability", "hpo_id": "HP:0000737"}
       ],
       "labs_observed": {
         "fasting glucose": {
@@ -266,11 +277,12 @@
     },
     {
       "case_id": "GSDIII_case_2",
+      "source_id": "GSD_source_1",
       "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
       "phenotypes_raw": [
-        "weakness",
-        "hepatomegaly",
-        "left ventricular hypertrophy"
+        {"label": "weakness", "hpo_id": "HP:0001324"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "left ventricular hypertrophy", "hpo_id": "HP:0001712"}
       ],
       "labs_observed": {
         "fasting glucose": {
@@ -297,11 +309,12 @@
     },
     {
       "case_id": "GSDIII_case_3",
+      "source_id": "GSD_source_2",
       "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
       "phenotypes_raw": [
-        "weakness",
-        "hepatomegaly",
-        "left ventricular hypertrophy"
+        {"label": "weakness", "hpo_id": "HP:0001324"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "left ventricular hypertrophy", "hpo_id": "HP:0001712"}
       ],
       "labs_observed": {
         "fasting glucose": {
@@ -332,13 +345,14 @@
     },
     {
       "case_id": "GSDIII_case_4",
+      "source_id": "GSD_source_2",
       "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
       "phenotypes_raw": [
-        "doll-like facies",
-        "hepatomegaly",
-        "growth delay",
-        "convulsions",
-        "muscle weakness"
+        {"label": "doll-like facies", "hpo_id": "HP:0000295"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "growth delay", "hpo_id": "HP:0001510"},
+        {"label": "convulsions", "hpo_id": "HP:0001250"},
+        {"label": "muscle weakness", "hpo_id": "HP:0001324"}
       ],
       "labs_observed": {
         "fasting glucose": {
@@ -369,13 +383,14 @@
     },
     {
       "case_id": "GSDIII_case_5",
+      "source_id": "GSD_source_2",
       "ground_truth_disease": "Glycogen Storage Disease Type IIIa (GSD IIIa)",
       "phenotypes_raw": [
-        "ketotic hypoglycemia",
-        "hepatomegaly",
-        "cardiomyopathy",
-        "exercise intolerance",
-        "failure to thrive"
+        {"label": "ketotic hypoglycemia", "hpo_id": "HP:0012734"},
+        {"label": "hepatomegaly", "hpo_id": "HP:0002240"},
+        {"label": "cardiomyopathy", "hpo_id": "HP:0001638"},
+        {"label": "exercise intolerance", "hpo_id": "HP:0003546"},
+        {"label": "failure to thrive", "hpo_id": "HP:0001508"}
       ],
       "labs_observed": {
         "fasting glucose": {
@@ -402,13 +417,14 @@
     },
     {
       "case_id": "LPI_case_1",
+      "source_id": "LPI_source_1",
       "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
       "phenotypes_raw": [
-        "developmental delay",
-        "short stature",
-        "failure to thrive",
-        "high-protein food aversion",
-        "multiple fractures"
+        {"label": "developmental delay", "hpo_id": "HP:0001263"},
+        {"label": "short stature", "hpo_id": "HP:0004322"},
+        {"label": "failure to thrive", "hpo_id": "HP:0001508"},
+        {"label": "high-protein food aversion", "hpo_id": ""},
+        {"label": "multiple fractures", "hpo_id": "HP:0002757"}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -427,12 +443,13 @@
     },
     {
       "case_id": "LPI_case_2",
+      "source_id": "LPI_source_1",
       "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
       "phenotypes_raw": [
-        "hepatosplenomegaly",
-        "aversion to high-protein diet",
-        "drowsiness after high-protein intake",
-        "osteoporosis"
+          {"label": "hepatosplenomegaly", "hpo_id": "HP:0001433"},
+          {"label": "aversion to high-protein diet", "hpo_id": ""},
+          {"label": "drowsiness after high-protein intake", "hpo_id": "HP:0002329"},
+          {"label": "osteoporosis", "hpo_id": "HP:0000939"}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -467,12 +484,13 @@
     },
     {
       "case_id": "LPI_case_3",
+      "source_id": "LPI_source_2",
       "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
       "phenotypes_raw": [
-        "recurrent diarrhea",
-        "severe failure to thrive",
-        "hypotonia",
-        "coma after high-protein diet"
+        {"label": "recurrent diarrhea", "hpo_id": "HP:0002028"},
+        {"label": "severe failure to thrive", "hpo_id": "HP:0001525"},
+        {"label": "hypotonia", "hpo_id": "HP:0001252"},
+        {"label": "coma after high-protein diet", "hpo_id": "HP:0001259"}
       ],
       "labs_observed": {
         "plasma ammonia": {
@@ -503,13 +521,14 @@
     },
     {
       "case_id": "LPI_case_4",
+      "source_id": "LPI_source_2",
       "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
       "phenotypes_raw": [
-        "fanconi syndrome",
-        "renal tubular acidosis",
-        "rickets",
-        "failure to thrive",
-        "hepatosplenomegaly"
+        {"label": "fanconi syndrome", "hpo_id": "HP:0001994"},
+        {"label": "renal tubular acidosis", "hpo_id": "HP:0001947"},
+        {"label": "rickets", "hpo_id": "HP:0002748"},
+        {"label": "failure to thrive", "hpo_id": "HP:0001508"},
+        {"label": "hepatosplenomegaly", "hpo_id": "HP:0001433"}
       ],
       "labs_observed": {
         "urine lysine": {
@@ -524,11 +543,12 @@
     },
     {
       "case_id": "LPI_case_5",
+      "source_id": "LPI_source_2",
       "ground_truth_disease": "Lysinuric Protein Intolerance (LPI; SLC7A7)",
       "phenotypes_raw": [
-        "short stature",
-        "somnolence",
-        "hepatosplenomegaly"
+        {"label": "short stature", "hpo_id": "HP:0004322"},
+        {"label": "somnolence", "hpo_id": "HP:0001262"},
+        {"label": "hepatosplenomegaly", "hpo_id": "HP:0001433"}
       ],
       "labs_observed": {
         "plasma ammonia": {

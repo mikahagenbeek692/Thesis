@@ -1,36 +1,45 @@
 from data_loader import normalize_text
 
 
-def match(a, b):
+def match_phenotype(case_phenotype, disease_phenotype):
     """
-    Simple phenotype matching.
-    this is still string-based, not HPO-based
+    HPO-based phenotype matching with safe fallback.
+
+    Main logic:
+    - exact HPO ID match if IDs are equal
+    - fallback to normalized label containment for related labels
+      such as 'dilated cardiomyopathy' and 'cardiomyopathy'
     """
-    a = normalize_text(a)
-    b = normalize_text(b)
+    if case_phenotype.hpo_id and disease_phenotype.hpo_id:
+        if case_phenotype.hpo_id == disease_phenotype.hpo_id:
+            return True
+
+    a = normalize_text(case_phenotype.label)
+    b = normalize_text(disease_phenotype.label)
+
     return a in b or b in a
 
 
 def initial_scores(case, diseases):
     """
-    Build initial disease ranking from phenotypes only.
+    Build the initial disease ranking from phenotypes only.
 
-    scoring:
-    - typical phenotype match = +0.5
-    - discriminative phenotype match = +1.0
+    Scoring:
+    - typical HPO phenotype match = +1
+    - discriminative HPO phenotype match = +2
     """
     scores = {}
 
     for d in diseases:
-        score = 0.0
+        score = 0
 
-        for p in d.typical_phenotypes_raw:
-            if any(match(cp, p) for cp in case.phenotypes_raw):
-                score += 0.5
+        for p in d.typical_phenotypes:
+            if any(match_phenotype(cp, p) for cp in case.phenotypes):
+                score += 1
 
-        for p in d.discriminative_phenotypes_raw:
-            if any(match(cp, p) for cp in case.phenotypes_raw):
-                score += 1.0
+        for p in d.discriminative_phenotypes:
+            if any(match_phenotype(cp, p) for cp in case.phenotypes):
+                score += 2
 
         scores[d.disease_name] = score
 
@@ -54,7 +63,7 @@ def get_disease_by_name(diseases, name):
 def get_rule_for_test(disease, test_name):
     return next((r for r in disease.recommended_lab_tests if r.test_name == test_name), None)
 
-def get_candidate_diseases(scores, diseases, threshold=0.5, min_candidates=2):
+def get_candidate_diseases(scores, diseases, threshold=0.5, min_candidates=3):
     """
     Return candidate diseases for next-test selection.
 
@@ -146,11 +155,11 @@ def test_selection_score_for_top_pair(test_name, d1, d2, num_used):
 
     if r1 and r2:
         if r1.expected_pattern != r2.expected_pattern:
-            score += 12.0
+            score += 8.0
         else:
             score -= 5.0
     elif (r1 and not r2) or (r2 and not r1):
-        score += 8.0
+        score += 5.0
 
     score += rule_role_weight(r1)
     score += rule_role_weight(r2)
@@ -169,9 +178,7 @@ def recommend_test(scores, diseases, used, available_tests):
     - top 2 diseases always
     - plus any other diseases close to the top score
     """
-    candidate_diseases = get_candidate_diseases(
-        scores, diseases, threshold=0.5, min_candidates=2
-    )
+    candidate_diseases = diseases
 
     if len(candidate_diseases) < 2:
         return None
@@ -276,9 +283,7 @@ def explain_observed_result_against_top_hypotheses(scores, diseases, test_name, 
 
 
 def best_remaining_test_score(scores, diseases, used, available_tests):
-    candidate_diseases = get_candidate_diseases(
-        scores, diseases, threshold=0.5, min_candidates=2
-    )
+    candidate_diseases = diseases
 
     if len(candidate_diseases) < 2:
         return None
@@ -325,6 +330,34 @@ def score_gap(ranking):
     return ranking[0][1] - ranking[1][1]
 
 
+def has_strong_lab_support_for_top_disease(scores, diseases, used):
+    """
+    Only allow confidence-threshold stopping if the current top disease
+    has already been supported by at least one disease_specific or confirmatory test.
+
+    This prevents stopping after only broad screening evidence.
+    """
+    ranking = rank(scores)
+
+    if not ranking:
+        return False
+
+    top_disease = get_disease_by_name(diseases, ranking[0][0])
+
+    for test_name in used:
+        rule = get_rule_for_test(top_disease, test_name)
+
+        if not rule:
+            continue
+
+        stage = getattr(rule, "test_stage", "disease_specific")
+
+        if stage in ["disease_specific", "confirmatory"]:
+            return True
+
+    return False
+
+
 def should_stop_stepwise(scores, diseases, used, available_tests, confidence_threshold=2.0):
     """
     Realistic stopping rule:
@@ -344,8 +377,8 @@ def should_stop_stepwise(scores, diseases, used, available_tests, confidence_thr
 
     best_test_score = best_remaining_test_score(scores, diseases, used, available_tests)
 
-    if best_test_score is None:
-        return True, "no_tests_remaining"
+    if best_test_score is None or best_test_score <= 0:
+        return True, "no_informative_tests_remaining"
 
     if best_test_score <= 0:
         return True, "no_discriminative_tests_remaining"
@@ -357,7 +390,8 @@ def should_stop_stepwise(scores, diseases, used, available_tests, confidence_thr
         return False, None
 
     if gap >= confidence_threshold:
-        return True, "confidence_threshold_reached"
+        if has_strong_lab_support_for_top_disease(scores, diseases, used):
+            return True, "confidence_threshold_reached"
 
     return False, None
 

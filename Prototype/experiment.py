@@ -1,4 +1,7 @@
 import csv
+from collections import defaultdict
+
+from sqlalchemy import case
 from reasoner import (
     initial_scores,
     rank,
@@ -9,6 +12,36 @@ from reasoner import (
     should_stop_stepwise,
     score_gap,
 )
+
+def group_cases_by_source(cases):
+    grouped = defaultdict(list)
+    for c in cases:
+        grouped[c.source_id].append(c)
+    return grouped
+
+def run_source_split_evaluation(cases, diseases):
+    """
+    Leave-one-source-out evaluation.
+    """
+    grouped = group_cases_by_source(cases)
+
+    all_fold_results = []
+
+    for source_id, test_cases in grouped.items():
+        train_cases = [c for c in cases if c.source_id != source_id]
+
+        print(f"\n=== HOLD-OUT SOURCE: {source_id} ===")
+        print(f"Train cases: {len(train_cases)} | Test cases: {len(test_cases)}")
+
+        fold_results = run_all_experiments(test_cases, diseases)
+
+        # attach source info
+        for r in fold_results:
+            r["held_out_source"] = source_id
+
+        all_fold_results.extend(fold_results)
+
+    return all_fold_results
 
 
 def get_rank_of_truth(ranking, truth):
@@ -78,6 +111,7 @@ def run_stepwise(case, diseases, max_steps=10, confidence_threshold=2.0):
         tests_until_truth_top1 = None
 
     for i in range(max_steps):
+
         stop_now, stop_reason = should_stop_stepwise(
             scores, diseases, used, available_tests, confidence_threshold=confidence_threshold
         )
@@ -116,6 +150,10 @@ def run_stepwise(case, diseases, max_steps=10, confidence_threshold=2.0):
 
         if tests_until_truth_top1 is None and updated_ranking[0][0] == case.ground_truth_disease:
             tests_until_truth_top1 = len(used)
+
+        if len(used) >= len(available_tests):
+            stop_reason = "no_tests_remaining"
+            break
 
     final_ranking = rank(scores)
 
@@ -290,10 +328,65 @@ def export_summary(results, output_csv="summary_results.csv"):
         writer.writerow(["difficult_cases_stepwise_top1_accuracy", difficult_stepwise_accuracy])
         writer.writerow(["avg_stepwise_tests_used_difficult_cases", avg_difficult_tests])
         writer.writerow(["num_cases_improved_by_stepwise", improved_cases])
-
+        writer.writerow(["cases_needing_more_than_1_test",
+                            sum(1 for r in results if r["stepwise"]["num_tests_used"] > 1)
+                        ])
+        
         for reason, count in sorted(stop_reason_counts.items()):
             writer.writerow([f"stop_reason_{reason}", count])
 
+def export_source_summary(results, output_csv="source_summary.csv"):
+    """
+    Summary grouped per held-out source.
+    """
+    grouped = defaultdict(list)
+    for r in results:
+        grouped[r["held_out_source"]].append(r)
+
+    with open(output_csv, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+
+        writer.writerow([
+            "source_id",
+            "num_cases",
+            "phenotype_only_accuracy",
+            "stepwise_accuracy",
+            "avg_stepwise_tests"
+        ])
+
+        for source_id, cases in grouped.items():
+            n = len(cases)
+
+            phenotype_acc = sum(
+                1 for r in cases if r["phenotype_only"]["top1_correct"]
+            ) / n
+
+            stepwise_acc = sum(
+                1 for r in cases if r["stepwise"]["top1_correct"]
+            ) / n
+
+            avg_tests = sum(
+                r["stepwise"]["num_tests_used"] for r in cases
+            ) / n
+
+            writer.writerow([
+                source_id,
+                n,
+                phenotype_acc,
+                stepwise_acc,
+                avg_tests
+            ])
+
+
+def run_full_source_split_pipeline(cases, diseases):
+    results = run_source_split_evaluation(cases, diseases)
+
+    export_case_results(results, "source_case_results.csv")
+    export_step_history(results, "source_step_history.csv")
+    export_summary(results, "source_global_summary.csv")
+    export_source_summary(results, "source_summary.csv")
+
+    return results
 
 def print_readable_report(results):
     """
@@ -345,7 +438,8 @@ def print_readable_report(results):
     print("\nCurrent limitations:")
     print("- small manually curated dataset")
     print("- possible overlap between KB and evaluation sources")
-    print("- raw phenotype strings (no HPO yet)")
+    print("- - phenotypes are now mapped to HPO IDs where available")
+    print("- no full HPO ontology similarity yet; exact ID matching with label fallback is used")
     print("- lab values simplified to high/low/normal")
     print("- tie-breaking depends on disease order")
     print("- stopping rule uses score confidence / lack of informative tests")

@@ -1,0 +1,9 @@
+source_id,num_cases,phenotype_only_accuracy,stepwise_accuracy,avg_stepwise_tests
+OTC_source_1,3,0.3333333333333333,1.0,0.6666666666666666
+OTC_source_2,2,0.5,1.0,1.0
+PCD_source_1,2,0.5,1.0,0.5
+PCD_source_2,3,0.0,1.0,1.0
+GSD_source_1,2,1.0,1.0,1.0
+GSD_source_2,3,0.6666666666666666,1.0,1.0
+LPI_source_1,2,0.5,1.0,0.5
+LPI_source_2,3,0.6666666666666666,1.0,0.3333333333333333
