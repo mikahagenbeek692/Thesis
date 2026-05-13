@@ -1,0 +1,452 @@
+{
+  "dataset_name": "unknown_out_of_scope_evaluation_cases",
+  "description": "Out-of-scope evaluation set: diseases not represented in the 4-disease KB.",
+  "cases": [
+    {
+      "case_id": "MCADD_case_1",
+      "source_id": "MCADD_source_1",
+      "ground_truth_disease": "Medium-chain acyl-CoA dehydrogenase deficiency (MCADD)",
+      "phenotypes_raw": [
+        {
+          "label": "lethargy",
+          "hpo_id": "HP:0001254"
+        },
+        {
+          "label": "vomiting",
+          "hpo_id": "HP:0002013"
+        },
+        {
+          "label": "hypothermia",
+          "hpo_id": "HP:0002045"
+        }
+      ],
+      "labs_observed": {
+        "blood glucose": {
+          "value": "1 mmol/L",
+          "pattern": "low"
+        },
+        "lactate": {
+          "value": "5 mmol/L",
+          "pattern": "high"
+        },
+        "ketones": {
+          "value": "low/absent",
+          "pattern": "low"
+        },
+        "acylcarnitine profile": {
+          "value": "elevated C8",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "FAOD_case_1",
+      "source_id": "FAOD_source_1",
+      "ground_truth_disease": "Long-chain fatty acid oxidation disorder (LCHAD/TFP deficiency)",
+      "phenotypes_raw": [
+        {
+          "label": "cardiomyopathy",
+          "hpo_id": "HP:0001638"
+        },
+        {
+          "label": "cardiac arrest",
+          "hpo_id": "HP:0001695"
+        },
+        {
+          "label": "hepatomegaly",
+          "hpo_id": "HP:0002240"
+        },
+        {
+          "label": "hypotonia",
+          "hpo_id": "HP:0001252"
+        }
+      ],
+      "labs_observed": {
+        "blood glucose": {
+          "value": "0.9 mmol/L",
+          "pattern": "low"
+        },
+        "lactate": {
+          "value": "17.7 mmol/L",
+          "pattern": "high"
+        },
+        "ketones": {
+          "value": "0.4 mmol",
+          "pattern": "low"
+        },
+        "AST": {
+          "value": "2888 U/L",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "1340 U/L",
+          "pattern": "high"
+        },
+        "acylcarnitines": {
+          "value": "long-chain elevated",
+          "pattern": "high"
+        }
+      }
+    },
+    {
+      "case_id": "MELAS_case_1",
+      "source_id": "MELAS_source_1",
+      "ground_truth_disease": "MELAS syndrome",
+      "phenotypes_raw": [
+        {
+          "label": "seizures",
+          "hpo_id": "HP:0001250"
+        },
+        {
+          "label": "vision loss",
+          "hpo_id": "HP:0000505"
+        },
+        {
+          "label": "altered mental status",
+          "hpo_id": "HP:0001268"
+        },
+        {
+          "label": "stroke-like episode",
+          "hpo_id": ""
+        }
+      ],
+      "labs_observed": {
+        "lactate": {
+          "value": "normal initially",
+          "pattern": "normal"
+        },
+        "blood glucose": {
+          "value": "normal",
+          "pattern": "normal"
+        },
+        "ammonia": {
+          "value": "normal",
+          "pattern": "normal"
+        }
+      }
+    },
+    {
+      "case_id": "Leigh_case_1",
+      "source_id": "Leigh_source_1",
+      "ground_truth_disease": "Leigh syndrome",
+      "phenotypes_raw": [
+        {
+          "label": "developmental delay",
+          "hpo_id": "HP:0001263"
+        },
+        {
+          "label": "hypotonia",
+          "hpo_id": "HP:0001252"
+        },
+        {
+          "label": "seizures",
+          "hpo_id": "HP:0001250"
+        },
+        {
+          "label": "respiratory failure",
+          "hpo_id": "HP:0002878"
+        }
+      ],
+      "labs_observed": {
+        "lactate": {
+          "value": "high in serum and CSF",
+          "pattern": "high"
+        },
+        "blood glucose": {
+          "value": "normal",
+          "pattern": "normal"
+        },
+        "ammonia": {
+          "value": "normal",
+          "pattern": "normal"
+        }
+      }
+    },
+    {
+      "case_id": "UCD_adult_case_1",
+      "source_id": "UCD_source_3",
+      "ground_truth_disease": "Urea Cycle Disorder (CPS1 deficiency)",
+      "phenotypes_raw": [
+        {
+          "label": "altered mental status",
+          "hpo_id": "HP:0001268"
+        },
+        {
+          "label": "vomiting",
+          "hpo_id": "HP:0002013"
+        },
+        {
+          "label": "lethargy",
+          "hpo_id": "HP:0001254"
+        },
+        {
+          "label": "gait disturbance",
+          "hpo_id": "HP:0001288"
+        }
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "406 µmol/L",
+          "pattern": "high"
+        },
+        "anion gap": {
+          "value": "31",
+          "pattern": "high"
+        },
+        "bicarbonate": {
+          "value": "8 mmol/L",
+          "pattern": "low"
+        }
+      }
+    },
+    {
+      "case_id": "MADD_liver_failure_case_1",
+      "source_id": "MADD_liverf_source_1",
+      "ground_truth_disease": "Multiple acyl-CoA dehydrogenase deficiency / Glutaric aciduria type II (MADD)",
+      "phenotypes_raw": [
+        {
+          "label": "acute encephalopathy",
+          "hpo_id": "HP:0001298"
+        },
+        {
+          "label": "hypotonia",
+          "hpo_id": "HP:0001252"
+        },
+        {
+          "label": "seizures",
+          "hpo_id": "HP:0001250"
+        },
+        {
+          "label": "hepatomegaly",
+          "hpo_id": "HP:0002240"
+        },
+        {
+          "label": "acute liver failure",
+          "hpo_id": "HP:0006554"
+        }
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "26 mg/dL",
+          "pattern": "low"
+        },
+        "urine ketones": {
+          "value": "absent",
+          "pattern": "low"
+        },
+        "plasma ammonia": {
+          "value": "283 µmol/L",
+          "pattern": "high"
+        },
+        "lactate": {
+          "value": "4.91 mmol/L",
+          "pattern": "high"
+        },
+        "AST": {
+          "value": ">1000 U/L",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "533 U/L",
+          "pattern": "high"
+        },
+        "creatine kinase": {
+          "value": ">2000 U/L",
+          "pattern": "high"
+        },
+        "free carnitine": {
+          "value": "5.63 µmol/L",
+          "pattern": "low"
+        }
+      }
+    },
+    {
+      "case_id": "GSDI_milky_serum_case_1",
+      "source_id": "GSDI_hypoglyc_source_1",
+      "ground_truth_disease": "Glycogen Storage Disease Type I (GSD I)",
+      "phenotypes_raw": [
+        {
+          "label": "seizures",
+          "hpo_id": "HP:0001250"
+        },
+        {
+          "label": "respiratory distress",
+          "hpo_id": "HP:0002098"
+        },
+        {
+          "label": "hepatomegaly",
+          "hpo_id": "HP:0002240"
+        },
+        {
+          "label": "edema",
+          "hpo_id": "HP:0000969"
+        }
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "32 mg/dL / 1.2 mmol/L",
+          "pattern": "low"
+        },
+        "AST": {
+          "value": "1676 U/L",
+          "pattern": "high"
+        },
+        "ALT": {
+          "value": "630 U/L",
+          "pattern": "high"
+        },
+        "triglycerides": {
+          "value": "3196 mg/dL",
+          "pattern": "high"
+        },
+        "cholesterol": {
+          "value": "257 mg/dL",
+          "pattern": "high"
+        },
+        "uric acid": {
+          "value": "20 mg/dL",
+          "pattern": "high"
+        },
+        "bicarbonate": {
+          "value": "5.7 mEq/L",
+          "pattern": "low"
+        }
+      }
+    },
+    {
+      "case_id": "ACTH_deficiency_hypoglycemia_case_1",
+      "source_id": "ACTH_hypogly_source_1",
+      "ground_truth_disease": "Isolated Adrenocorticotropic Hormone (ACTH) Deficiency",
+      "phenotypes_raw": [
+        {
+          "label": "epigastric discomfort",
+          "hpo_id": "HP:0030830"
+        },
+        {
+          "label": "general malaise",
+          "hpo_id": "HP:0033834"
+        },
+        {
+          "label": "nausea and vomiting",
+          "hpo_id": "HP:0002018"
+        },
+        {
+          "label": "fever",
+          "hpo_id": "HP:0001945"
+        }
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "56 mg/dL",
+          "pattern": "low"
+        },
+        "ketones": {
+          "value": "urine ketone body 3+",
+          "pattern": "high"
+        },
+        "ACTH": {
+          "value": "1.6 µU/mL",
+          "pattern": "low"
+        },
+        "cortisol": {
+          "value": "0.5 µg/dL",
+          "pattern": "low"
+        },
+        "sodium": {
+          "value": "134 mEq/L",
+          "pattern": "low"
+        }
+      }
+    },
+    {
+      "case_id": "Pituitary_apoplexy_hypoglycemia_case_1",
+      "source_id": "Pituitary_hypogl_source_1",
+      "ground_truth_disease": "Pituitary Apoplexy with Secondary Adrenal Insufficiency",
+      "phenotypes_raw": [
+        {
+          "label": "altered mental status",
+          "hpo_id": "HP:0001268"
+        },
+        {
+          "label": "vomiting",
+          "hpo_id": "HP:0002013"
+        },
+        {
+          "label": "lethargy",
+          "hpo_id": "HP:0001254"
+        }
+      ],
+      "labs_observed": {
+        "fasting glucose": {
+          "value": "38 mg/dL",
+          "pattern": "low"
+        },
+        "sodium": {
+          "value": "110 mmol/L",
+          "pattern": "low"
+        },
+        "ACTH": {
+          "value": "1.6 pg/mL",
+          "pattern": "low"
+        },
+        "cortisol": {
+          "value": "9.341 ng/mL",
+          "pattern": "low"
+        },
+        "AST": {
+          "value": "29 U/L",
+          "pattern": "normal"
+        },
+        "ALT": {
+          "value": "22 U/L",
+          "pattern": "normal"
+        }
+      }
+    },
+    {
+      "case_id": "Abernethy_hyperammonemia_case_1",
+      "source_id": "Abernethy_hypea_source_1",
+      "ground_truth_disease": "Abernethy Malformation Type 2 / Congenital Portosystemic Shunt",
+      "phenotypes_raw": [
+        {
+          "label": "dizziness",
+          "hpo_id": "HP:0002321"
+        },
+        {
+          "label": "sleepiness",
+          "hpo_id": "HP:0002329"
+        },
+        {
+          "label": "hepatic encephalopathy",
+          "hpo_id": "HP:0002480"
+        },
+        {
+          "label": "lower-extremity edema",
+          "hpo_id": "HP:0001773"
+        }
+      ],
+      "labs_observed": {
+        "plasma ammonia": {
+          "value": "147.6 µmol/L; recurrence 155 µmol/L",
+          "pattern": "high"
+        },
+        "AST": {
+          "value": "39 IU/L",
+          "pattern": "normal"
+        },
+        "ALT": {
+          "value": "not elevated / no hepatic dysfunction",
+          "pattern": "normal"
+        },
+        "bilirubin": {
+          "value": "24 µmol/L",
+          "pattern": "high"
+        },
+        "platelets": {
+          "value": "180 x 10^9/L",
+          "pattern": "normal"
+        }
+      }
+    }
+  ]
+}

@@ -8,8 +8,12 @@ from experiment import (
     run_full_source_split_pipeline
 )
 
-kb = load_kb("Prototype\\KB.json")
-cases = load_cases("Prototype\\cases.json")
+cases_known_KB = load_cases("Prototype/cases/cases_kb_known.json")
+cases_known = load_cases("Prototype/cases/cases_known_unseen_eval.json")
+cases_unknown = load_cases("Prototype/cases/cases_unknown_out_of_scope_eval.json")
+
+cases = cases_known + cases_unknown 
+kb = load_kb("Prototype/KB.json")
 
 print("Loaded diseases:")
 for d in kb:
@@ -28,6 +32,7 @@ results = run_full_source_split_pipeline(cases, kb)
 print_readable_report(results)
 
 print("\nDone. Results exported to:")
-print("- case_results.csv")
-print("- step_history.csv")
-print("- summary_results.csv")
+print("- source_case_results.csv")
+print("- source_step_history.csv")
+print("- source_summary.csv")
+print("- source_global_summary.csv")

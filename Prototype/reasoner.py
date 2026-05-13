@@ -1,5 +1,8 @@
 from data_loader import normalize_text
 
+MIN_TOP_SCORE_TO_DIAGNOSE = 3.0
+MIN_SCORE_GAP_TO_DIAGNOSE = 1.0
+
 
 def match_phenotype(case_phenotype, disease_phenotype):
     """
@@ -63,6 +66,74 @@ def get_disease_by_name(diseases, name):
 def get_rule_for_test(disease, test_name):
     return next((r for r in disease.recommended_lab_tests if r.test_name == test_name), None)
 
+def get_test_stage(rule):
+    return getattr(rule, "test_stage", "disease_specific")
+
+
+def get_best_stage_for_test(diseases, test_name):
+    """
+    If a test appears in multiple diseases, return the strongest stage.
+    confirmatory > disease_specific > screening.
+    """
+    stage_rank = {
+        "screening": 0,
+        "disease_specific": 1,
+        "confirmatory": 2
+    }
+
+    best_stage = "screening"
+    best_value = -1
+
+    for d in diseases:
+        rule = get_rule_for_test(d, test_name)
+        if rule:
+            stage = get_test_stage(rule)
+            value = stage_rank.get(stage, 1)
+            if value > best_value:
+                best_stage = stage
+                best_value = value
+
+    return best_stage
+
+
+def available_confirmatory_test_for_top(scores, diseases, used, available_tests):
+    """
+    If the current top disease has an unused confirmatory test available
+    in this case report, return it.
+    """
+    ranking = rank(scores)
+
+    if not ranking:
+        return None
+
+    top_disease = get_disease_by_name(diseases, ranking[0][0])
+
+    for rule in top_disease.recommended_lab_tests:
+        if (
+            get_test_stage(rule) == "confirmatory"
+            and rule.test_name in available_tests
+            and rule.test_name not in used
+        ):
+            return rule.test_name
+
+    return None
+
+
+def has_confirmatory_support_for_top(scores, diseases, used):
+    ranking = rank(scores)
+
+    if not ranking:
+        return False
+
+    top_disease = get_disease_by_name(diseases, ranking[0][0])
+
+    for test_name in used:
+        rule = get_rule_for_test(top_disease, test_name)
+        if rule and get_test_stage(rule) == "confirmatory":
+            return True
+
+    return False
+
 def get_candidate_diseases(scores, diseases, threshold=0.5, min_candidates=3):
     """
     Return candidate diseases for next-test selection.
@@ -105,44 +176,87 @@ def rule_role_weight(rule):
     return 1.5 if getattr(rule, "role", "supporting") == "primary" else 1.0
 
 
-def stage_preference_bonus(rule, num_used):
+def stage_preference_bonus(rule, num_used, scores=None):
     """
-    More realistic staged workflow:
-    - no tests used yet -> prefer screening
-    - after 1 test -> prefer disease_specific
-    - later -> prefer confirmatory
+    Soft stage preference:
+    - first test: prefer screening unless phenotype evidence is already strong
+    - second test: prefer disease-specific
+    - later: prefer confirmatory
     """
     if not rule:
         return 0.0
 
-    stage = getattr(rule, "test_stage", "disease_specific")
+    stage = get_test_stage(rule)
+
+    phenotype_gap = 0.0
+    if scores is not None:
+        phenotype_gap = score_gap(rank(scores))
 
     if num_used == 0:
         if stage == "screening":
-            return 3.0
-        if stage == "disease_specific":
             return 1.5
+
+        if stage == "disease_specific":
+            # Allow direct disease-specific testing only if phenotypes already narrow the diagnosis.
+            if phenotype_gap >= 2.0:
+                return 1.25
+            return 0.25
+
         if stage == "confirmatory":
-            return 0.5
-        return 0.0
+            # Avoid jumping straight to confirmatory unless phenotype evidence is very strong.
+            if phenotype_gap >= 2.0:
+                return 0.75
+            return -1.0
 
     if num_used == 1:
         if stage == "disease_specific":
-            return 3.0
-        if stage == "screening":
-            return 1.0
+            return 1.5
         if stage == "confirmatory":
-            return 2.0
-        return 0.0
+            return 1.25
+        if stage == "screening":
+            return 0.25
 
     if stage == "confirmatory":
-        return 3.0
-    if stage == "disease_specific":
         return 2.0
+    if stage == "disease_specific":
+        return 1.0
     if stage == "screening":
-        return 0.5
+        return 0.0
+
     return 0.0
 
+
+def current_diagnostic_phase(scores, used):
+    """
+    Determine which type of test should be preferred next.
+    """
+    ranking = rank(scores)
+    gap = score_gap(ranking)
+
+    if len(used) == 0:
+        return "screening"
+
+    if gap < MIN_SCORE_GAP_TO_DIAGNOSE:
+        return "disease_specific"
+
+    return "confirmatory"
+
+
+
+def stage_allowed(stage, phase):
+    """
+    Hard gate for staged workflow.
+    """
+    if phase == "screening":
+        return stage in ["screening", "disease_specific"]
+
+    if phase == "disease_specific":
+        return stage in ["disease_specific", "confirmatory", "screening"]
+
+    if phase == "confirmatory":
+        return stage in ["confirmatory", "disease_specific"]
+
+    return True
 
 def test_selection_score_for_top_pair(test_name, d1, d2, num_used):
     """
@@ -192,11 +306,46 @@ def recommend_test(scores, diseases, used, available_tests):
     if not candidate_tests:
         return None
 
+    # If the system is already close to a diagnosis and a confirmatory test
+    # for the top disease is available, perform it before final stopping.
+    ranking = rank(scores)
+    gap = score_gap(ranking)
+
+    if ranking:
+        top_score = ranking[0][1]
+        confirmatory_test = available_confirmatory_test_for_top(
+            scores, diseases, used, available_tests
+        )
+
+        if (
+            confirmatory_test
+            and len(used) > 0
+            and top_score >= MIN_TOP_SCORE_TO_DIAGNOSE
+            and gap >= MIN_SCORE_GAP_TO_DIAGNOSE
+        ):
+            return confirmatory_test
+
     num_used = len(used)
+    phase = current_diagnostic_phase(scores, used)
     scored_tests = []
 
     for test_name in candidate_tests:
         test_score = 0.0
+
+        test_stage = "screening"
+        test_stage_value = -1
+
+        for d in candidate_diseases:
+            r = get_rule_for_test(d, test_name)
+            if r:
+                stage = getattr(r, "test_stage", "disease_specific")
+                value = {"screening": 0, "disease_specific": 1, "confirmatory": 2}.get(stage, 1)
+                if value > test_stage_value:
+                    test_stage = stage
+                    test_stage_value = value
+
+        if not stage_allowed(test_stage, phase):
+            continue
 
         rules = [get_rule_for_test(d, test_name) for d in candidate_diseases]
         rules = [r for r in rules if r is not None]
@@ -212,10 +361,13 @@ def recommend_test(scores, diseases, used, available_tests):
 
         for r in rules:
             test_score += rule_role_weight(r)
-            test_score += stage_preference_bonus(r, num_used)
+            test_score += stage_preference_bonus(r, num_used, scores)
 
         scored_tests.append((test_name, test_score))
 
+    if not scored_tests:
+        return None
+    
     discriminative_tests = [(t, s) for t, s in scored_tests if s > 0]
 
     if discriminative_tests:
@@ -233,7 +385,8 @@ def explain_test_choice(scores, diseases, test_name, used=None):
     candidate_diseases = get_candidate_diseases(scores, diseases, threshold=0.5)
 
     if not candidate_diseases:
-        return f"'{test_name}' selected as an available informative test."
+        stage = get_best_stage_for_test(diseases, test_name)
+        return f"[{stage}] '{test_name}' was selected because it is available and provides the strongest remaining modeled evidence."
 
     disease_names = [d.disease_name for d in candidate_diseases]
     rules = [(d, get_rule_for_test(d, test_name)) for d in candidate_diseases]
@@ -298,6 +451,7 @@ def best_remaining_test_score(scores, diseases, used, available_tests):
         return None
 
     num_used = len(used)
+    phase = current_diagnostic_phase(scores, used)
     test_scores = []
 
     for test_name in candidate_tests:
@@ -317,7 +471,7 @@ def best_remaining_test_score(scores, diseases, used, available_tests):
 
         for r in rules:
             score += rule_role_weight(r)
-            score += stage_preference_bonus(r, num_used)
+            score += stage_preference_bonus(r, num_used, scores)
 
         test_scores.append(score)
 
@@ -377,11 +531,11 @@ def should_stop_stepwise(scores, diseases, used, available_tests, confidence_thr
 
     best_test_score = best_remaining_test_score(scores, diseases, used, available_tests)
 
-    if best_test_score is None or best_test_score <= 0:
-        return True, "no_informative_tests_remaining"
+    if best_test_score is None:
+        return True, "no_tests_remaining"
 
     if best_test_score <= 0:
-        return True, "no_discriminative_tests_remaining"
+        return True, "no_informative_tests_remaining"
 
     if len(used) == 0:
         first_place_count = sum(1 for _, s in ranking if s == top_score)
@@ -389,12 +543,21 @@ def should_stop_stepwise(scores, diseases, used, available_tests, confidence_thr
             return True, "clear_phenotype_only_result"
         return False, None
 
-    if gap >= confidence_threshold:
-        if has_strong_lab_support_for_top_disease(scores, diseases, used):
-            return True, "confidence_threshold_reached"
+    if (
+        top_score >= MIN_TOP_SCORE_TO_DIAGNOSE
+        and gap >= MIN_SCORE_GAP_TO_DIAGNOSE
+        and has_strong_lab_support_for_top_disease(scores, diseases, used)
+    ):
+        pending_confirmatory = available_confirmatory_test_for_top(
+            scores, diseases, used, available_tests
+        )
+
+        if pending_confirmatory:
+            return False, None
+
+        return True, "confidence_threshold_reached"
 
     return False, None
-
 
 def update(scores, diseases, test, observed):
     """
@@ -422,12 +585,18 @@ def update(scores, diseases, test, observed):
         role_weight = rule_role_weight(rule)
 
         if rule.expected_pattern == observed:
+            stage = get_test_stage(rule)
+
+            stage_weight = 1.0
+            if stage == "disease_specific":
+                stage_weight = 1.2
+            elif stage == "confirmatory":
+                stage_weight = 1.5
+
             if num_matching == 1:
-                scores[d.disease_name] += 3.0 * role_weight
+                scores[d.disease_name] += 3.0 * role_weight * stage_weight
             else:
-                scores[d.disease_name] += 1.0 * role_weight
-        else:
-            scores[d.disease_name] -= mismatch_penalty(rule) * role_weight
+                scores[d.disease_name] += 1.0 * role_weight * stage_weight
 
     return scores
 
